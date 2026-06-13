@@ -1,0 +1,28 @@
+{
+  "expo": {
+    "name": "Delivery Service",
+    "slug": "delivery-service",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "backgroundColor": "#ffffff"
+    },
+    "assetBundlePatterns": ["**/*"],
+    "ios": {
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "Location is used to show courier route and delivery progress."
+      }
+    },
+    "android": {
+      "permissions": ["ACCESS_FINE_LOCATION", "ACCESS_COARSE_LOCATION", "POST_NOTIFICATIONS"],
+      "package": "com.delivery.service"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "local-demo"
+      }
+    }
+  }
+}

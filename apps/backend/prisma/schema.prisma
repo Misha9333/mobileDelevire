@@ -1,0 +1,197 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  CUSTOMER
+  COURIER
+  MANAGER
+  ADMIN
+}
+
+enum OrderStatus {
+  CREATED
+  CONFIRMED
+  ASSIGNED
+  ACCEPTED
+  PICKED_UP
+  IN_TRANSIT
+  DELIVERED
+  CANCELLED
+}
+
+enum PaymentStatus {
+  PENDING
+  PAID
+  FAILED
+  REFUNDED
+}
+
+model User {
+  id                  String         @id @default(uuid())
+  email               String         @unique
+  passwordHash        String
+  fullName            String
+  phone               String?
+  role                Role           @default(CUSTOMER)
+  isActive            Boolean        @default(true)
+  pushToken           String?
+  createdAt           DateTime       @default(now())
+  updatedAt           DateTime       @updatedAt
+  customerProfile     Customer?
+  courierProfile      Courier?
+  customerOrders      Order[]        @relation("CustomerOrders")
+  assignedOrders      Order[]        @relation("CourierOrders")
+  managedHistories    OrderHistory[] @relation("ChangedBy")
+  refreshTokens       RefreshToken[]
+  notifications       Notification[]
+
+  @@index([role])
+  @@map("users")
+}
+
+model Customer {
+  id        String   @id @default(uuid())
+  userId    String   @unique
+  notes     String?
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("customers")
+}
+
+model Courier {
+  id              String   @id @default(uuid())
+  userId          String   @unique
+  vehicleType     String?
+  licensePlate    String?
+  isAvailable     Boolean  @default(true)
+  currentLatitude  Decimal? @db.Decimal(9, 6)
+  currentLongitude Decimal? @db.Decimal(9, 6)
+  createdAt        DateTime @default(now())
+  user             User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("couriers")
+}
+
+model DeliveryAddress {
+  id          String   @id @default(uuid())
+  label       String?
+  city        String
+  street      String
+  house       String
+  apartment   String?
+  entrance    String?
+  comment     String?
+  latitude    Decimal? @db.Decimal(9, 6)
+  longitude   Decimal? @db.Decimal(9, 6)
+  createdAt   DateTime @default(now())
+  pickupOrders Order[] @relation("PickupAddress")
+  dropoffOrders Order[] @relation("DropoffAddress")
+
+  @@index([city, street])
+  @@map("delivery_addresses")
+}
+
+model OrderStatusRef {
+  code        OrderStatus @id
+  title       String
+  description String?
+  sortOrder   Int
+
+  @@map("order_statuses")
+}
+
+model Order {
+  id               String          @id @default(uuid())
+  trackingNumber   String          @unique
+  customerId       String
+  courierId        String?
+  pickupAddressId  String
+  dropoffAddressId String
+  status           OrderStatus     @default(CREATED)
+  cargoDescription String
+  cargoWeightKg    Decimal?        @db.Decimal(8, 2)
+  declaredValue    Decimal?        @db.Decimal(10, 2)
+  deliveryPrice    Decimal         @db.Decimal(10, 2)
+  scheduledFrom    DateTime?
+  scheduledTo      DateTime?
+  comment          String?
+  createdAt        DateTime        @default(now())
+  updatedAt        DateTime        @updatedAt
+  customer         User            @relation("CustomerOrders", fields: [customerId], references: [id])
+  courier          User?           @relation("CourierOrders", fields: [courierId], references: [id])
+  pickupAddress    DeliveryAddress @relation("PickupAddress", fields: [pickupAddressId], references: [id])
+  dropoffAddress   DeliveryAddress @relation("DropoffAddress", fields: [dropoffAddressId], references: [id])
+  payment          Payment?
+  history          OrderHistory[]
+
+  @@index([customerId])
+  @@index([courierId])
+  @@index([status])
+  @@index([createdAt])
+  @@map("orders")
+}
+
+model Payment {
+  id            String        @id @default(uuid())
+  orderId       String        @unique
+  amount        Decimal       @db.Decimal(10, 2)
+  currency      String        @default("RUB")
+  status        PaymentStatus @default(PENDING)
+  provider      String?
+  transactionId String?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+  order         Order         @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@index([status])
+  @@map("payments")
+}
+
+model Notification {
+  id        String   @id @default(uuid())
+  userId    String
+  title     String
+  body      String
+  isRead    Boolean  @default(false)
+  metadata  Json?
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, isRead])
+  @@map("notifications")
+}
+
+model OrderHistory {
+  id        String      @id @default(uuid())
+  orderId   String
+  status    OrderStatus
+  comment   String?
+  changedBy String?
+  createdAt DateTime    @default(now())
+  order     Order       @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  actor     User?       @relation("ChangedBy", fields: [changedBy], references: [id])
+
+  @@index([orderId])
+  @@index([status])
+  @@map("order_history")
+}
+
+model RefreshToken {
+  id        String   @id @default(uuid())
+  userId    String
+  tokenHash String
+  expiresAt DateTime
+  revokedAt DateTime?
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("refresh_tokens")
+}

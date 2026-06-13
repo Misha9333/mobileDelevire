@@ -1,0 +1,23 @@
+{
+  "name": "delivery-information-system",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Monorepo for a mobile delivery information system: backend, mobile app, admin panel and deployment docs.",
+  "workspaces": [
+    "apps/backend",
+    "apps/admin",
+    "apps/mobile"
+  ],
+  "scripts": {
+    "install:all": "npm install --workspaces",
+    "dev:backend": "npm run start:dev -w apps/backend",
+    "dev:admin": "npm run dev -w apps/admin",
+    "dev:mobile": "npm run start -w apps/mobile",
+    "db:migrate": "npm run prisma:migrate -w apps/backend",
+    "db:seed": "npm run prisma:seed -w apps/backend",
+    "test": "npm run test -w apps/backend"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

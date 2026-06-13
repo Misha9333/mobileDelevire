@@ -1,0 +1,11 @@
+node_modules
+dist
+.expo
+.turbo
+.env
+.env.local
+coverage
+*.log
+apps/backend/generated
+apps/admin/build
+apps/mobile/web-build
