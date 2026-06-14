@@ -1,6 +1,6 @@
-import * as SecureStore from "expo-secure-store";
+import { getItem } from "../storage/tokenStorage";
 
-const API_URL = process.env.EXPO_PUBLIC_API_URL ?? "http://localhost:3000";
+export const API_URL = process.env.EXPO_PUBLIC_API_URL ?? "http://localhost:3000";
 
 export type Role = "CUSTOMER" | "COURIER" | "MANAGER" | "ADMIN";
 
@@ -11,15 +11,21 @@ export type AuthResponse = {
 };
 
 async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
-  const token = await SecureStore.getItemAsync("accessToken");
-  const response = await fetch(`${API_URL}${path}`, {
-    ...options,
-    headers: {
-      "Content-Type": "application/json",
-      ...(token ? { Authorization: `Bearer ${token}` } : {}),
-      ...options.headers
-    }
-  });
+  const token = await getItem("accessToken");
+  let response: Response;
+
+  try {
+    response = await fetch(`${API_URL}${path}`, {
+      ...options,
+      headers: {
+        "Content-Type": "application/json",
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        ...options.headers
+      }
+    });
+  } catch {
+    throw new Error(`Cannot connect to API at ${API_URL}. Check Wi-Fi, backend, firewall, and apps/mobile/.env.`);
+  }
 
   if (!response.ok) {
     const error = await response.json().catch(() => ({ message: response.statusText }));

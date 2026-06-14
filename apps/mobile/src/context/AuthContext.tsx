@@ -1,6 +1,6 @@
-import * as SecureStore from "expo-secure-store";
 import { createContext, PropsWithChildren, useContext, useEffect, useMemo, useState } from "react";
 import { api, Role } from "../api/client";
+import { deleteItem, getItem, setItem } from "../storage/tokenStorage";
 
 type User = { id: string; email: string; fullName: string; role: Role };
 
@@ -19,15 +19,15 @@ export function AuthProvider({ children }: PropsWithChildren) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    SecureStore.getItemAsync("user")
+    getItem("user")
       .then((value) => setUser(value ? JSON.parse(value) : null))
       .finally(() => setLoading(false));
   }, []);
 
   const persist = async (response: Awaited<ReturnType<typeof api.login>>) => {
-    await SecureStore.setItemAsync("accessToken", response.accessToken);
-    await SecureStore.setItemAsync("refreshToken", response.refreshToken);
-    await SecureStore.setItemAsync("user", JSON.stringify(response.user));
+    await setItem("accessToken", response.accessToken);
+    await setItem("refreshToken", response.refreshToken);
+    await setItem("user", JSON.stringify(response.user));
     setUser(response.user);
   };
 
@@ -38,9 +38,9 @@ export function AuthProvider({ children }: PropsWithChildren) {
       login: async (email, password) => persist(await api.login(email, password)),
       register: async (payload) => persist(await api.register(payload)),
       logout: async () => {
-        await SecureStore.deleteItemAsync("accessToken");
-        await SecureStore.deleteItemAsync("refreshToken");
-        await SecureStore.deleteItemAsync("user");
+        await deleteItem("accessToken");
+        await deleteItem("refreshToken");
+        await deleteItem("user");
         setUser(null);
       }
     }),

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Text } from "react-native";
 import { api } from "../../api/client";
-import { Screen } from "../../components/Screen";
+import { Screen } from "../../api/components/Screen";
 
 export function AdminStatisticsScreen() {
   const [stats, setStats] = useState<any>(null);

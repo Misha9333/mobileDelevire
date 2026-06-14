@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Alert, Button, TextInput, StyleSheet } from "react-native";
-import { Screen } from "../../components/Screen";
+import { Screen } from "../../api/components/Screen";
 import { Role } from "../../api/client";
 import { useAuth } from "../../context/AuthContext";
 

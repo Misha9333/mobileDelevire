@@ -11,6 +11,7 @@
     "assetBundlePatterns": ["**/*"],
     "ios": {
       "supportsTablet": true,
+      "bundleIdentifier": "com.delivery.service",
       "infoPlist": {
         "NSLocationWhenInUseUsageDescription": "Location is used to show courier route and delivery progress."
       }
@@ -19,6 +20,9 @@
       "permissions": ["ACCESS_FINE_LOCATION", "ACCESS_COARSE_LOCATION", "POST_NOTIFICATIONS"],
       "package": "com.delivery.service"
     },
+    "plugins": [
+      "expo-dev-client"
+    ],
     "extra": {
       "eas": {
         "projectId": "local-demo"

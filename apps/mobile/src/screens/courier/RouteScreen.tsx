@@ -2,7 +2,7 @@ import * as Location from "expo-location";
 import { useEffect, useState } from "react";
 import { Alert, Button, Text } from "react-native";
 import MapView, { Marker } from "react-native-maps";
-import { Screen } from "../../components/Screen";
+import { Screen } from "../../api/components/Screen";
 
 export function RouteScreen() {
   const [location, setLocation] = useState<Location.LocationObject | null>(null);

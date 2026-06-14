@@ -13,11 +13,32 @@
     "dev:backend": "npm run start:dev -w apps/backend",
     "dev:admin": "npm run dev -w apps/admin",
     "dev:mobile": "npm run start -w apps/mobile",
+    "dev:mobile:phone": "npm run start -w apps/mobile -- --host lan --port 8090 --clear",
+    "prebuild": "npm run prebuild -w apps/mobile",
+    "prebuild:android": "npm run prebuild:android -w apps/mobile",
+    "prebuild:ios": "npm run prebuild:ios -w apps/mobile",
+    "dev:android": "npm run dev:android -w apps/mobile",
+    "dev:ios": "npm run dev:ios -w apps/mobile",
     "db:migrate": "npm run prisma:migrate -w apps/backend",
     "db:seed": "npm run prisma:seed -w apps/backend",
     "test": "npm run test -w apps/backend"
   },
   "engines": {
     "node": ">=20"
+  },
+  "overrides": {
+    "@delivery/mobile": {
+      "react": "18.3.1",
+      "react-dom": "18.3.1"
+    },
+    "expo": {
+      "react": "18.3.1"
+    },
+    "react-native": {
+      "react": "18.3.1"
+    }
+  },
+  "devDependencies": {
+    "@react-native/js-polyfills": "^0.86.0"
   }
 }

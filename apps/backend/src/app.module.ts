@@ -11,6 +11,7 @@ import { StatisticsModule } from "./modules/statistics/statistics.module";
 import { PrismaModule } from "./common/prisma/prisma.module";
 import { JwtAuthGuard } from "./common/guards/jwt-auth.guard";
 import { RolesGuard } from "./common/guards/roles.guard";
+import { HealthController } from "./health.controller";
 
 @Module({
   imports: [
@@ -24,6 +25,7 @@ import { RolesGuard } from "./common/guards/roles.guard";
     NotificationsModule,
     StatisticsModule
   ],
+  controllers: [HealthController],
   providers: [
     { provide: APP_GUARD, useClass: JwtAuthGuard },
     { provide: APP_GUARD, useClass: RolesGuard }

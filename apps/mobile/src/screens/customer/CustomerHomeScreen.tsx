@@ -1,8 +1,8 @@
 import { useCallback, useState } from "react";
 import { Button, FlatList, RefreshControl, Text } from "react-native";
 import { api } from "../../api/client";
-import { OrderCard } from "../../components/OrderCard";
-import { Screen } from "../../components/Screen";
+import { OrderCard } from "../../api/components/OrderCard";
+import { Screen } from "../../api/components/Screen";
 
 export function CustomerHomeScreen({ navigation }: any) {
   const [orders, setOrders] = useState<any[]>([]);

@@ -1,5 +1,5 @@
 import { Text, View, StyleSheet } from "react-native";
-import { Screen } from "../../components/Screen";
+import { Screen } from "../../api/components/Screen";
 
 export function OrderDetailsScreen({ route }: any) {
   const order = route.params?.order;

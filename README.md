@@ -94,6 +94,8 @@ npm.cmd run dev:admin
 
 Backend уже должен быть запущен на компьютере.
 
+## Способ 1: Expo Go (рекомендуется для быстрой разработки)
+
 Узнайте IP-адрес компьютера в локальной Wi-Fi сети:
 
 ```powershell
@@ -123,14 +125,64 @@ EXPO_PUBLIC_API_URL=http://192.168.1.25:3000
 Запустите Expo:
 
 ```powershell
-npm.cmd run start -w apps/mobile -- --host lan --port 8084
+npm.cmd run dev:mobile:phone
 ```
 
 Откройте Expo Go на телефоне и отсканируйте QR-код.
 
 Компьютер и телефон должны быть подключены к одной Wi-Fi сети.
 
+Перед входом в приложение проверьте API с телефона в браузере:
+
+```text
+http://IP_ВАШЕГО_КОМПЬЮТЕРА:3000/health
+```
+
+Ожидаемый ответ:
+
+```json
+{"ok":true,"service":"delivery-backend"}
+```
+
+Для проверки соединения используйте именно `/health`, а не `/docs`. Swagger UI на `/docs` может открыться пустым экраном в мобильном браузере, даже если backend работает.
+
 Если соединение всё равно не работает, разрешите Node.js и Docker в брандмауэре Windows для частных сетей.
+
+## Способ 2: Expo Development Build (нативное приложение)
+
+Этот способ создаёт нативное приложение с встроенным development client. Требуется больше времени на первоначальную настройку, но работает быстрее и стабильнее.
+
+### Первоначальная настройка (один раз)
+
+Для Android:
+
+```powershell
+npm.cmd run prebuild:android
+```
+
+Для iOS (требуется Mac):
+
+```powershell
+npm.cmd run prebuild:ios
+```
+
+### Запуск на телефоне
+
+Подключите телефон через USB и включите режим разработчика.
+
+Для Android:
+
+```powershell
+npm.cmd run dev:android
+```
+
+Для iOS:
+
+```powershell
+npm.cmd run dev:ios
+```
+
+Приложение автоматически установится на телефон и откроется с development client.
 
 ---
 
@@ -145,7 +197,7 @@ EXPO_PUBLIC_API_URL=http://10.0.2.2:3000
 После этого запустите Expo:
 
 ```powershell
-npm.cmd run start -w apps/mobile -- --port 8084
+npm.cmd run start -w apps/mobile -- --port 8090 --clear
 ```
 
 ---
@@ -261,8 +313,10 @@ EXPO_PUBLIC_API_URL=http://IP_ВАШЕГО_КОМПЬЮТЕРА:3000
 Используйте другой порт:
 
 ```powershell
-npm.cmd run start -w apps/mobile -- --host lan --port 8085
+npm.cmd run start -w apps/mobile -- --host lan --port 8091 --clear
 ```
+
+Если ранее уже был запущен Expo на `8084`, лучше закройте старый терминал через `Ctrl+C`. Старый Metro-сервер может продолжать отдавать старый bundle, из-за чего кажется, что исправления не применились.
 
 ---
 

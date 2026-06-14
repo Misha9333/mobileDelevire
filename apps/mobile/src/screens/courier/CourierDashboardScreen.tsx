@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Button, Text } from "react-native";
 import { api } from "../../api/client";
-import { Screen } from "../../components/Screen";
+import { Screen } from "../../api/components/Screen";
 
 export function CourierDashboardScreen() {
   const [count, setCount] = useState(0);

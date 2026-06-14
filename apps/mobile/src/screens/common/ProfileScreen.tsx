@@ -1,5 +1,5 @@
 import { Button, Text, StyleSheet } from "react-native";
-import { Screen } from "../../components/Screen";
+import { Screen } from "../../api/components/Screen";
 import { useAuth } from "../../context/AuthContext";
 
 export function ProfileScreen({ navigation }: any) {

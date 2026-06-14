@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { Alert, Button, Text, TextInput, TouchableOpacity, StyleSheet } from "react-native";
-import { Screen } from "../../components/Screen";
+import { Screen } from "../../api/components/Screen";
 import { useAuth } from "../../context/AuthContext";
+import { API_URL } from "../../api/client";
 
 export function LoginScreen({ navigation }: any) {
   const { login } = useAuth();
@@ -25,6 +26,7 @@ export function LoginScreen({ navigation }: any) {
       <TextInput style={styles.input} value={email} onChangeText={setEmail} autoCapitalize="none" placeholder="Email" />
       <TextInput style={styles.input} value={password} onChangeText={setPassword} secureTextEntry placeholder="Password" />
       <Button title={loading ? "Loading..." : "Login"} onPress={submit} disabled={loading} />
+      <Text style={styles.apiUrl}>API: {API_URL}</Text>
       <TouchableOpacity onPress={() => navigation.navigate("Register")}>
         <Text style={styles.link}>Create account</Text>
       </TouchableOpacity>
@@ -34,5 +36,6 @@ export function LoginScreen({ navigation }: any) {
 
 const styles = StyleSheet.create({
   input: { backgroundColor: "#fff", borderWidth: 1, borderColor: "#d1d5db", borderRadius: 8, padding: 12 },
+  apiUrl: { color: "#64748b", fontSize: 12, textAlign: "center" },
   link: { color: "#2563eb", fontWeight: "700", textAlign: "center", marginTop: 12 }
 });

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Alert, Button, StyleSheet, TextInput } from "react-native";
 import { api } from "../../api/client";
-import { Screen } from "../../components/Screen";
+import { Screen } from "../../api/components/Screen";
 
 export function CreateOrderScreen() {
   const [cargoDescription, setCargoDescription] = useState("Documents");

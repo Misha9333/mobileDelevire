@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { FlatList, Text, View, StyleSheet } from "react-native";
 import { api } from "../../api/client";
-import { Screen } from "../../components/Screen";
+import { Screen } from "../../api/components/Screen";
 
 export function UsersScreen() {
   const [users, setUsers] = useState<any[]>([]);

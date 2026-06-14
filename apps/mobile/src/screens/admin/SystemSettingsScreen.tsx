@@ -1,5 +1,5 @@
 import { Text } from "react-native";
-import { Screen } from "../../components/Screen";
+import { Screen } from "../../api/components/Screen";
 
 export function SystemSettingsScreen() {
   return (
